@@ -328,9 +328,9 @@ $('#waFloat').dataset.wa = 'float';
 document.addEventListener('click', function(e){
   var a = e.target.closest('[data-wa]'); if(!a) return;
   var p = PACKAGES[+a.dataset.wa], v = p ? p.value : 0;
-  if(window.fbq){ fbq('track','Contact', v ? {value:v,currency:'SAR'} : {}); }
-  if(window.ttq){ ttq.track('Contact', v ? {value:v,currency:'SAR',content_name:p.name} : {}); }
-  if(window.snaptr){ snaptr('track','CUSTOM_EVENT_1', v ? {price:v,currency:'SAR'} : {}); }
+  if(window.fbq){ fbq('track','InitiateCheckout', v ? {value:v,currency:'SAR',content_name:p.name} : {}); }
+  if(window.ttq){ ttq.track('InitiateCheckout', v ? {value:v,currency:'SAR',content_name:p.name} : {}); }
+  if(window.snaptr){ snaptr('track','START_CHECKOUT', v ? {price:v,currency:'SAR',item_category:p.name} : {}); }
   /* تنبيه تلجرام: نفس صيغة الطلب القديمة حتى يقرأها الـ Worker كما هي */
   if(CONFIG.orderEndpoint){
     var src = a.dataset.wa==='float' ? 'زر السؤال العائم' : (a.dataset.wa==='order' ? 'قسم الطلب' : 'زر الباقة');
