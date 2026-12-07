@@ -137,6 +137,15 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 }(window, document, 'ttq');
 </script>
 <!-- TikTok Pixel Code End -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BRV8Q9FPED"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BRV8Q9FPED');
+</script>
+<!-- End Google tag -->
 </head>
 <body>
 
@@ -225,17 +234,24 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
 <section id="order" class="sec" style="max-width:760px;margin:0 auto;padding-left:24px;padding-right:24px">
 <h2>اطلب أغنيتك على واتساب</h2>
-<p class="lead">راسلنا باسم من تحب والمناسبة، ونرد عليك بكل التفاصيل. لا تدفع شيئاً حتى نتفق.</p>
+<p class="lead">اكتب التفاصيل واختر باقتك، ثم أرسلها لنا على واتساب. نؤكد طلبك ونرسل لك رابط الدفع، ونبدأ العمل على أغنيتك فور إتمامه.</p>
 <div class="paybox" style="border-color:var(--accent);text-align:center">
-<div class="sum" style="text-align:right">
-<div class="row"><span>اسم المُهدى إليه</span><span style="color:var(--muted)">مثلاً: سارة</span></div>
-<div class="row"><span>المناسبة</span><span style="color:var(--muted)">عيد ميلاد، زفاف، تخرج…</span></div>
-<div class="row"><span>الباقة</span><span style="color:var(--muted)">150 · 230 · 400 ريال</span></div>
+<div style="display:flex;flex-direction:column;gap:22px;text-align:right">
+<fieldset><legend>الأغنية</legend><div class="opts" id="kind">
+<button type="button" class="opt" data-kind="occ">لمناسبة لشخص عزيز</button>
+<button type="button" class="opt" data-kind="love">لشخص عزيز بدون مناسبة</button>
+</div></fieldset>
+<div class="two">
+<div class="field"><label for="toName">اسم المُهدى إليه</label><input id="toName" type="text" placeholder="مثلاً: سارة"></div>
+<div class="field"><label for="rel">صلته بك</label><input id="rel" type="text" placeholder="زوجتي، أمي، صديقي…"></div>
+</div>
+<fieldset id="occWrap"><legend>المناسبة</legend><div class="opts" id="occ"></div></fieldset>
+<fieldset><legend>الباقة</legend><div class="pk" id="pk"></div></fieldset>
 </div>
 <a class="btn" data-wa="order" href="#" target="_blank" rel="noopener" style="min-height:56px;font-size:19px;background:#25D366;color:#06210F">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
-ابدأ طلبك على واتساب</a>
-<p class="hint" style="margin:0">نرد عادة خلال دقائق · الدفع برابط آمن بعد الاتفاق · بالطلب أنت توافق على <a href="policies.html#terms">الشروط</a> و<a href="policies.html#refund">سياسة الاسترجاع</a>.</p>
+أرسل طلبك على واتساب</a>
+<p class="hint" style="margin:0">نرد عادة خلال دقائق · الدفع برابط آمن قبل بدء العمل · بالطلب أنت توافق على <a href="policies.html#terms">الشروط</a> و<a href="policies.html#refund">سياسة الاسترجاع</a>.</p>
 </div>
 </section>
 
@@ -283,8 +299,8 @@ var PACKAGES = [
   {name:'المميزة', price:'230 ر.س', value:230, featured:true, eta:'24 ساعة', features:['أغنية كاملة مدتها دقيقتان ونصف','نسختان بنمطين موسيقيين','نمط من اختيارك، ونمط ثانٍ إضافي يكمّله','التسليم خلال 24 ساعة']},
   {name:'الفاخرة', price:'400 ر.س', value:400, eta:'12 ساعة', features:['أغنية كاملة مدتها دقيقتان ونصف','نسختان بنمطين موسيقيين','فيديو للأغنية','تعديل واحد على الكلمات والموسيقى عند الحاجة','التسليم خلال 12 ساعة']}
 ];
-var OCCASIONS = ['زفاف','عيد ميلاد','تخرج','مولود جديد','ذكرى زواج','مفاجأة لمن تحب'];
-var state = {occ: OCCASIONS[0], pkg: 1};
+var OCCASIONS = ['عيد ميلاد','زفاف','تخرج','مولود جديد','ذكرى زواج','خطوبة'];
+var state = {occ: OCCASIONS[0], pkg: 1, kind: 'occ'};
 
 var PLAY = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>';
 var PAUSE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
@@ -300,42 +316,77 @@ $('#waFloat').href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURICo
 $('#priceGrid').innerHTML = PACKAGES.map(function(p,i){
   return '<div class="card price'+(p.featured?' feat':'')+'"><div class="top"><h3 style="margin:0">'+p.name+'</h3>'+(p.featured?'<span class="tag">الأكثر طلباً</span>':'')+'</div>'+
   '<p class="amount">'+p.price+'</p><ul>'+p.features.map(function(f){return '<li>'+CHECK+'<span>'+f+'</span></li>'}).join('')+'</ul>'+
-  '<a class="btn" data-wa="'+i+'" href="#" target="_blank" rel="noopener">اطلب '+p.name+' على واتساب</a></div>';
+  '<a class="btn" href="#order" data-pick="'+i+'">اطلب '+p.name+'</a></div>';
 }).join('');
+$('#occ').innerHTML = OCCASIONS.map(function(o){return '<button type="button" class="opt" data-occ="'+o+'">'+o+'</button>'}).join('');
+$('#pk').innerHTML = PACKAGES.map(function(p,i){return '<button type="button" class="pkb" data-pk="'+i+'"><span>'+p.name+'</span><b>'+p.price+'</b></button>'}).join('');
 
 function render(){
   $$('[data-occ]').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.occ===state.occ)});
   $$('[data-pk]').forEach(function(b){b.setAttribute('aria-pressed', +b.dataset.pk===state.pkg)});
   $$('.selPrice').forEach(function(e){e.textContent = PACKAGES[state.pkg].price});
   $$('.selEta').forEach(function(e){e.textContent = PACKAGES[state.pkg].eta});
+  $$('[data-kind]').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.kind===state.kind)});
+  $('#occWrap').hidden = state.kind !== 'occ';
+  updateOrderLink();
 }
 document.addEventListener('click', function(e){
-  var t = e.target.closest('[data-occ],[data-pk],[data-pick]'); if(!t) return;
+  var t = e.target.closest('[data-occ],[data-pk],[data-pick],[data-kind]'); if(!t) return;
+  if(t.dataset.kind) state.kind = t.dataset.kind;
   if(t.dataset.occ) state.occ = t.dataset.occ;
   if(t.dataset.pk) state.pkg = +t.dataset.pk;
   if(t.dataset.pick) state.pkg = +t.dataset.pick;
   render();
 });
-render();
-
 /* الطلب عبر واتساب */
 function waLink(t){ return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(t); }
+function orderDetails(){
+  var p = PACKAGES[state.pkg];
+  return {kind: state.kind==='occ' ? 'أغنية لمناسبة' : 'أغنية لشخص عزيز بدون مناسبة',
+    to: $('#toName').value.trim(), rel: $('#rel').value.trim(),
+    occ: state.kind==='occ' ? state.occ : '', pkg: p};
+}
+function orderMessage(){
+  var d = orderDetails(), L = ['السلام عليكم، ' + (state.pkg > 0 ? 'أبغى أطلب الأغنية الكاملة' : 'أبغى أطلب أغنية') + ' 🎵', '• الطلب: ' + d.kind];
+  if(d.to) L.push('• الاسم: ' + d.to);
+  if(d.rel) L.push('• صلته بي: ' + d.rel);
+  if(d.occ) L.push('• المناسبة: ' + d.occ);
+  L.push('• السعر: ' + d.pkg.name + ' (' + d.pkg.price + ')');
+  return L.join('\n');
+}
+function updateOrderLink(){ var a = $('[data-wa="order"]'); if(a) a.href = waLink(orderMessage()); }
+['#toName','#rel'].forEach(function(id){ $(id).addEventListener('input', updateOrderLink); });
+render();
 $$('[data-wa]').forEach(function(a){
   var k = a.dataset.wa, p = PACKAGES[+k];
-  a.href = p ? waLink('السلام عليكم، أبغى الباقة ' + p.name + ' (' + p.price + ')') : waLink('السلام عليكم، أبغى أطلب أغنية');
+  if(k !== 'order') a.href = p ? waLink('السلام عليكم، أبغى الباقة ' + p.name + ' (' + p.price + ')') : waLink('السلام عليكم، أبغى أطلب أغنية');
 });
 $('#waFloat').dataset.wa = 'float';
 document.addEventListener('click', function(e){
   var a = e.target.closest('[data-wa]'); if(!a) return;
-  var p = PACKAGES[+a.dataset.wa], v = p ? p.value : 0;
-  if(window.fbq){ fbq('track','InitiateCheckout', v ? {value:v,currency:'SAR',content_name:p.name} : {}); }
-  if(window.ttq){ ttq.track('InitiateCheckout', v ? {value:v,currency:'SAR',content_name:p.name} : {}); }
-  if(window.snaptr){ snaptr('track','START_CHECKOUT', v ? {price:v,currency:'SAR',item_category:p.name} : {}); }
+  var isOrder = a.dataset.wa==='order';
+  if(isOrder) updateOrderLink();
+  var p = isOrder ? PACKAGES[state.pkg] : PACKAGES[+a.dataset.wa], v = p ? p.value : 0;
+  var d = isOrder ? orderDetails() : null;
+  if(a.dataset.wa==='float'){
+    /* الزر العائم = تواصل فقط */
+    if(window.fbq){ fbq('track','Contact'); }
+    if(window.ttq){ ttq.track('Contact'); }
+    if(window.gtag){ gtag('event','contact',{method:'whatsapp_float'}); }
+  } else {
+    if(window.fbq){ fbq('track','InitiateCheckout', v ? {value:v,currency:'SAR',content_name:p.name} : {}); }
+    if(window.ttq){ ttq.track('InitiateCheckout', v ? {value:v,currency:'SAR',content_name:p.name} : {}); }
+    if(window.snaptr){ snaptr('track','START_CHECKOUT', v ? {price:v,currency:'SAR',item_category:p.name} : {}); }
+    if(window.gtag){ gtag('event','begin_checkout', v ? {value:v,currency:'SAR',items:[{item_id:'pkg-'+(isOrder?state.pkg:a.dataset.wa),item_name:p.name,price:v,quantity:1}]} : {}); }
+  }
   /* تنبيه تلجرام: نفس صيغة الطلب القديمة حتى يقرأها الـ Worker كما هي */
   if(CONFIG.orderEndpoint){
     var src = a.dataset.wa==='float' ? 'زر السؤال العائم' : (a.dataset.wa==='order' ? 'قسم الطلب' : 'زر الباقة');
-    var ping = {id:'WA-' + Date.now().toString(36).toUpperCase().slice(-6), to:'—', from:'—',
-      occasion:'ضغطة واتساب (' + src + ')', style:'—', story:'الزبون فتح واتساب، تابع المحادثة هناك',
+    var ping = {id:'WA-' + Date.now().toString(36).toUpperCase().slice(-6),
+      to: d && d.to ? d.to : '—', from: d && d.rel ? 'صلته: ' + d.rel : '—',
+      occasion: d ? (d.occ || 'بدون مناسبة') : 'ضغطة واتساب (' + src + ')',
+      style: d ? d.kind : '—',
+      story: d ? orderMessage() : 'الزبون فتح واتساب من الزر العائم، تابع المحادثة هناك',
       package: p ? p.name : 'لم تُحدد', price: v, whatsapp:'—', email:'', at:new Date().toISOString()};
     try{ fetch(CONFIG.orderEndpoint,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(ping)}); }catch(_){}
   }
