@@ -238,13 +238,10 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <div class="paybox" style="border-color:var(--accent);text-align:center">
 <div style="display:flex;flex-direction:column;gap:22px;text-align:right">
 <fieldset><legend>الأغنية</legend><div class="opts" id="kind">
-<button type="button" class="opt" data-kind="occ">لمناسبة لشخص عزيز</button>
 <button type="button" class="opt" data-kind="love">لشخص عزيز بدون مناسبة</button>
+<button type="button" class="opt" data-kind="occ">لمناسبة لشخص عزيز</button>
 </div></fieldset>
-<div class="two">
 <div class="field"><label for="toName">اسم المُهدى إليه</label><input id="toName" type="text" placeholder="مثلاً: سارة"></div>
-<div class="field"><label for="rel">صلته بك</label><input id="rel" type="text" placeholder="زوجتي، أمي، صديقي…"></div>
-</div>
 <fieldset id="occWrap"><legend>المناسبة</legend><div class="opts" id="occ"></div></fieldset>
 <fieldset><legend>الباقة</legend><div class="pk" id="pk"></div></fieldset>
 </div>
@@ -299,8 +296,8 @@ var PACKAGES = [
   {name:'المميزة', price:'230 ر.س', value:230, featured:true, eta:'24 ساعة', features:['أغنية كاملة مدتها دقيقتان ونصف','نسختان بنمطين موسيقيين','نمط من اختيارك، ونمط ثانٍ إضافي يكمّله','التسليم خلال 24 ساعة']},
   {name:'الفاخرة', price:'400 ر.س', value:400, eta:'12 ساعة', features:['أغنية كاملة مدتها دقيقتان ونصف','نسختان بنمطين موسيقيين','فيديو للأغنية','تعديل واحد على الكلمات والموسيقى عند الحاجة','التسليم خلال 12 ساعة']}
 ];
-var OCCASIONS = ['عيد ميلاد','زفاف','تخرج','مولود جديد','ذكرى زواج','خطوبة'];
-var state = {occ: OCCASIONS[0], pkg: 1, kind: 'occ'};
+var OCCASIONS = ['عيد ميلاد','زفاف','تخرج','مولود جديد','ذكرى زواج','خطوبة','مناسبة أخرى'];
+var state = {occ: OCCASIONS[0], pkg: 1, kind: 'love'};
 
 var PLAY = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>';
 var PAUSE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
@@ -343,19 +340,18 @@ function waLink(t){ return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encod
 function orderDetails(){
   var p = PACKAGES[state.pkg];
   return {kind: state.kind==='occ' ? 'أغنية لمناسبة' : 'أغنية لشخص عزيز بدون مناسبة',
-    to: $('#toName').value.trim(), rel: $('#rel').value.trim(),
+    to: $('#toName').value.trim(),
     occ: state.kind==='occ' ? state.occ : '', pkg: p};
 }
 function orderMessage(){
   var d = orderDetails(), L = ['السلام عليكم، ' + (state.pkg > 0 ? 'أبغى أطلب الأغنية الكاملة' : 'أبغى أطلب أغنية') + ' 🎵', '• الطلب: ' + d.kind];
   if(d.to) L.push('• الاسم: ' + d.to);
-  if(d.rel) L.push('• صلته بي: ' + d.rel);
   if(d.occ) L.push('• المناسبة: ' + d.occ);
   L.push('• السعر: ' + d.pkg.name + ' (' + d.pkg.price + ')');
   return L.join('\n');
 }
 function updateOrderLink(){ var a = $('[data-wa="order"]'); if(a) a.href = waLink(orderMessage()); }
-['#toName','#rel'].forEach(function(id){ $(id).addEventListener('input', updateOrderLink); });
+$('#toName').addEventListener('input', updateOrderLink);
 render();
 $$('[data-wa]').forEach(function(a){
   var k = a.dataset.wa, p = PACKAGES[+k];
@@ -383,7 +379,7 @@ document.addEventListener('click', function(e){
   if(CONFIG.orderEndpoint){
     var src = a.dataset.wa==='float' ? 'زر السؤال العائم' : (a.dataset.wa==='order' ? 'قسم الطلب' : 'زر الباقة');
     var ping = {id:'WA-' + Date.now().toString(36).toUpperCase().slice(-6),
-      to: d && d.to ? d.to : '—', from: d && d.rel ? 'صلته: ' + d.rel : '—',
+      to: d && d.to ? d.to : '—', from: '—',
       occasion: d ? (d.occ || 'بدون مناسبة') : 'ضغطة واتساب (' + src + ')',
       style: d ? d.kind : '—',
       story: d ? orderMessage() : 'الزبون فتح واتساب من الزر العائم، تابع المحادثة هناك',
