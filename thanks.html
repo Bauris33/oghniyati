@@ -3,18 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تم الدفع — أغنيتي</title>
 <meta name="robots" content="noindex">
-<title>شكراً لطلبك — أغنيتي</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Readex+Pro:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#12101F;color:#F4F1EA;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:17px;line-height:1.8;padding:24px;box-sizing:border-box}
-.box{max-width:520px;width:100%;text-align:center;padding:40px 28px;border-radius:28px;background:#1C1930;border:1px solid #FFB547}
-h1{font-family:'Readex Pro',sans-serif;font-size:32px;margin:16px 0 8px}
-p{color:#B9B3CC;margin:0 0 24px}
-a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:#25D366;color:#06210F;font-weight:600;text-decoration:none}
-a.home{display:block;margin-top:16px;color:#FFB547}
+:root{--bg:#12101F;--bg2:#181528;--card:#1C1930;--card2:#221E3B;--line:#2A2645;--line2:#3A3560;--text:#F4F1EA;--muted:#B9B3CC;--accent:#FFB547;--onaccent:#1A1300}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:var(--accent)}
+h1,h2,.display{font-family:'Readex Pro',sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--accent);color:var(--onaccent);font-weight:600;text-decoration:none;border:0;font-family:inherit;font-size:17px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line2)}
+.band{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec{padding:88px 0}
+.sec h2{margin:0 0 12px;font-size:40px;text-align:center;line-height:1.3}
+.sec .lead{margin:0 0 48px;color:var(--muted);text-align:center;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}
+.card{padding:32px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:'Readex Pro',sans-serif;font-weight:700;font-size:24px}
+.navlinks{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+.navlinks a.l{color:var(--muted);text-decoration:none;font-size:16px}
+.navlinks .btn{min-height:44px;padding:0 20px;font-size:16px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding:72px 24px 80px}
+.hero>div{flex:1 1 420px;min-width:0}
+.pill{display:inline-block;margin:0 0 16px;padding:6px 14px;border:1px solid var(--line2);border-radius:999px;color:#FFD08A;font-size:15px}
+.hero h1{margin:0 0 20px;font-size:clamp(40px,6vw,60px);line-height:1.25}
+.hero p.sub{margin:0 0 32px;color:var(--muted);font-size:20px;max-width:520px}
+.player{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px}
+.playbtn{flex:none;width:56px;height:56px;border-radius:999px;border:0;background:var(--accent);color:var(--onaccent);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.playbtn.out{background:transparent;border:1px solid var(--accent);color:var(--accent);width:52px;height:52px}
+.playbtn[disabled]{opacity:.45;cursor:not-allowed}
+.wave{height:110px;display:flex;align-items:center;gap:4px;margin-top:24px}
+.wave i{flex:1 1 0;border-radius:4px;background:var(--line2)}
+.wave i.on{background:var(--accent)}
+.times{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:10px;direction:ltr}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.chips span{padding:12px 22px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.num{margin:0 0 16px;font-family:'Readex Pro',sans-serif;font-size:44px;color:var(--accent);line-height:1}
+.card h3{margin:0 0 8px;font-size:22px;font-weight:600}
+.card p{margin:0;color:var(--muted)}
+.sample{display:flex;align-items:center;gap:16px;padding:24px}
+.sample b{display:block;font-size:18px}
+.sample small{color:var(--muted);font-size:15px}
+.bar{height:4px;border-radius:4px;background:var(--line2);margin-top:8px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--accent)}
+.price{display:flex;flex-direction:column;gap:20px;border-width:2px;border-radius:28px}
+.price.feat{background:var(--card2);border-color:var(--accent)}
+.price .top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}
+.tag{padding:4px 12px;border-radius:999px;background:var(--accent);color:var(--onaccent);font-size:14px;font-weight:600}
+.amount{margin:0;font-family:'Readex Pro',sans-serif;font-weight:700;font-size:52px;line-height:1}
+.price ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;flex:1}
+.price li{display:flex;gap:10px;color:#D9D4E8}
+.price li svg{flex:none;margin-top:5px}
+.price .btn{width:100%}
+.price:not(.feat) .btn{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+form,.paybox{padding:32px;border-radius:28px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:22px}
+.field{display:flex;flex-direction:column;gap:8px}
+label,legend{font-weight:600;font-size:16px}
+fieldset{margin:0;padding:0;border:0}
+legend{padding:0;margin-bottom:10px}
+input,select,textarea{min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-size:17px;font-family:inherit;width:100%}
+textarea{padding:14px 16px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.hint{color:var(--muted);font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-family:inherit;font-size:16px;cursor:pointer}
+.opt[aria-pressed="true"]{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pkb{min-height:64px;padding:8px;border-radius:16px;border:2px solid var(--line2);background:var(--bg);color:var(--text);font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3}
+.pkb[aria-pressed="true"]{border-color:var(--accent);background:#2A2440}
+.pkb b{font-family:'Readex Pro',sans-serif;font-size:20px}
+.err{color:#FF9B9B;font-size:14px;display:none}
+.row{display:flex;justify-content:space-between;gap:12px}
+.sum{padding:20px;border-radius:18px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+details{padding:20px 24px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{margin:12px 0 0;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:32px 24px 100px;color:var(--muted);font-size:15px}
+.wa{position:fixed;left:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 20px 0 18px;border-radius:999px;background:#25D366;color:#06210F;font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+[hidden]{display:none!important}
+@media (max-width:600px){.sec{padding:64px 0}.sec h2{font-size:30px}.navlinks a.l{display:none}.hero{padding-top:48px}.wa span{display:none}.wa{padding:0 16px}}
 </style>
 <!-- Snap Pixel Code -->
 <script type='text/javascript'>
@@ -31,26 +105,79 @@ snaptr('track', 'PAGE_VIEW');
 
 </script>
 <!-- End Snap Pixel Code -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '29174258348922291');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=29174258348922291&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<!-- TikTok Pixel Code Start -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+
+  ttq.load('DC74O2BC77U703IGVN4G');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+<!-- TikTok Pixel Code End -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BRV8Q9FPED"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BRV8Q9FPED');
+</script>
+<!-- End Google tag -->
 </head>
 <body>
-<div class="box">
-<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFB547" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="16 9 10.5 15 8 12.5"/></svg>
-<h1>تم الدفع بنجاح</h1>
-<p>شكراً لك! بدأنا العمل على أغنيتك، وستصلك على واتساب خلال المدة المحددة لباقتك.</p>
-<a class="btn" href="https://wa.me/12167701496?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%AF%D9%81%D8%B9%D8%AA%20%D8%B7%D9%84%D8%A8%20%D8%A3%D8%BA%D9%86%D9%8A%D8%AA%D9%8A" target="_blank" rel="noopener">تواصل معنا على واتساب</a>
-<a class="home" href="index.html">العودة إلى الصفحة الرئيسية</a>
+<main class="wrap" style="max-width:560px;padding:96px 24px;text-align:center">
+<div class="paybox" style="border-color:var(--accent);align-items:center">
+<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFB547" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="16 9 11 15 8 12"/></svg>
+<h1 class="display" style="margin:0;font-size:32px">تم الدفع بنجاح</h1>
+<p style="margin:0;color:var(--muted)" id="msg">شكراً لك! باقي خطوة واحدة: أرسل لنا التفاصيل على واتساب لنبدأ أغنيتك.</p>
+<a class="btn" id="goWa" href="#" style="width:100%;min-height:60px;font-size:19px;background:#25D366;color:#06210F">كمّل طلبك على واتساب</a>
+<p class="hint" style="margin:0" id="auto">سننقلك لواتساب تلقائياً خلال ثوانٍ…</p>
 </div>
+</main>
 <script>
-(function(){
-  var q = new URLSearchParams(location.search);
-  var v = parseFloat(q.get('v')) || 0;
-  var id = q.get('session_id') || '';
-  var key = 'purchase_' + (id || v);
-  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
-  if (window.snaptr && v) {
-    snaptr('track', 'PURCHASE', { price: v, currency: 'SAR', transaction_id: id, number_items: 1 });
+var WHATSAPP = '12167701496';
+var q = new URLSearchParams(location.search), sid = q.get('session_id') || '';
+var o = null; try{ o = JSON.parse(localStorage.getItem('og_order') || 'null'); }catch(_){}
+var L = ['السلام عليكم، دفعت ✅ وأبي أكمل طلب أغنيتي 🎵'];
+if(o){ L.push('• رقم الطلب: ' + o.id); L.push('• الاسم: ' + o.to); L.push('• المناسبة: ' + o.occ); L.push('• الطلب: ' + o.pkg + ' (' + o.price + ')'); }
+var wa = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(L.join('\n'));
+document.getElementById('goWa').href = wa;
+
+/* حدث الشراء: مرة واحدة لكل عملية دفع، وفقط إذا جاء من Stripe */
+if(sid){
+  var done = false; try{ done = localStorage.getItem('og_paid_' + sid) === '1'; }catch(_){}
+  if(!done){
+    var v = o ? o.value : 0, name = o ? o.pkg : '';
+    var data = v ? {value:v, currency:'SAR', content_name:name} : {currency:'SAR'};
+    if(window.fbq){ fbq('track','Purchase', data, {eventID: sid}); }
+    if(window.ttq){ ttq.track('CompletePayment', data); }
+    if(window.snaptr){ snaptr('track','PURCHASE', v ? {price:v, currency:'SAR', transaction_id:sid} : {currency:'SAR', transaction_id:sid}); }
+    if(window.gtag){ gtag('event','purchase', {transaction_id:sid, value:v, currency:'SAR', items: name ? [{item_name:name, price:v, quantity:1}] : []}); }
+    try{ localStorage.setItem('og_paid_' + sid, '1'); }catch(_){}
   }
-})();
+}
+setTimeout(function(){ location.href = wa; }, 2500);
 </script>
 </body>
 </html>
