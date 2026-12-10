@@ -257,6 +257,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <div class="paybox" style="border-color:var(--accent);text-align:center">
 <div style="display:flex;flex-direction:column;gap:22px;text-align:right">
 <div class="field"><label for="toName">اسم المُهدى إليه</label><input id="toName" type="text" placeholder="مثلاً: سارة"><span class="err" id="nameErr">اكتب الاسم أولاً</span></div>
+<div class="field"><label for="waNum">رقم واتسابك</label><input id="waNum" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" placeholder="05xxxxxxxx"><span class="hint">نرسل لك أغنيتك على هذا الرقم</span><span class="err" id="waErr">اكتب رقم واتساب صحيح</span></div>
 <fieldset><legend>المناسبة</legend><div class="opts" id="occ"></div></fieldset>
 <fieldset><legend>اختيارك</legend><div class="pk" id="pk"></div></fieldset>
 </div>
@@ -355,12 +356,26 @@ render();
 
 /* الدفع: يرسل الطلب لتلجرام، يحفظه لصفحة الشكر، ثم يفتح صفحة الدفع */
 $('#toName').addEventListener('input', function(){ $('#nameErr').style.display = 'none'; });
+$('#waNum').addEventListener('input', function(){ $('#waErr').style.display = 'none'; });
+/* يحوّل الرقم لصيغة دولية: 05xxxxxxxx → 9665xxxxxxxx، ويقبل الأرقام العربية والأرقام الدولية */
+function normWa(s){
+  s = (s||'').replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+             .replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
+             .replace(/[^\d+]/g, '');
+  if(s.indexOf('00') === 0) s = s.slice(2);
+  s = s.replace(/\+/g, '');
+  if(/^05\d{8}$/.test(s)) s = '966' + s.slice(1);
+  else if(/^5\d{8}$/.test(s)) s = '966' + s;
+  return /^\d{9,15}$/.test(s) ? s : '';
+}
 $('#payBtn').addEventListener('click', function(){
   var name = $('#toName').value.trim();
   if(!name){ $('#nameErr').style.display = 'block'; $('#toName').focus(); return; }
+  var wa = normWa($('#waNum').value);
+  if(!wa){ $('#waErr').style.display = 'block'; $('#waNum').focus(); return; }
   var p = PACKAGES[state.pkg], v = p.value;
   var id = 'OG-' + Date.now().toString(36).toUpperCase().slice(-6);
-  var order = {id:id, to:name, occ:state.occ, pkg:p.name, price:p.price, value:v};
+  var order = {id:id, to:name, occ:state.occ, pkg:p.name, price:p.price, value:v, whatsapp:wa};
   try{ localStorage.setItem('og_order', JSON.stringify(order)); }catch(_){}
 
   if(window.fbq){ fbq('track','InitiateCheckout',{value:v,currency:'SAR',content_name:p.name}); }
@@ -371,7 +386,7 @@ $('#payBtn').addEventListener('click', function(){
   if(CONFIG.orderEndpoint){
     var ping = {id:id, to:name, from:'—', occasion:state.occ, style:'دفع مباشر',
       story:'العميل فتح صفحة الدفع — رقم الطلب ' + id + ' (تحقق منه في Stripe)',
-      package:p.name, price:v, whatsapp:'—', email:'', at:new Date().toISOString()};
+      package:p.name, price:v, whatsapp:'+' + wa + ' — https://wa.me/' + wa, email:'', at:new Date().toISOString()};
     var body = JSON.stringify(ping), sent = false;
     try{ if(navigator.sendBeacon){ sent = navigator.sendBeacon(CONFIG.orderEndpoint, new Blob([body],{type:'text/plain'})); } }catch(_){}
     if(!sent){ try{ fetch(CONFIG.orderEndpoint,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:body}); }catch(_){} }
