@@ -399,6 +399,21 @@ $('#payBtn').addEventListener('click', function(){
   setTimeout(function(){ btn.disabled = false; btn.style.opacity = ''; }, 4000);
 });
 
+/* حدث عند ظهور نموذج الطلب على الشاشة (مرة واحدة لكل زيارة) */
+(function(){
+  var box = document.getElementById('order'), done = false;
+  if(!box || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(es, ob){
+    if(done || !es[0].isIntersecting) return;
+    done = true; ob.disconnect();
+    if(window.gtag){ gtag('event','view_order_form'); }
+  }, {threshold:0.4}).observe(box);
+})();
+$('#toName').addEventListener('focus', function(){
+  if(this._f) return; this._f = true;
+  if(window.gtag){ gtag('event','start_order_form'); }
+});
+
 /* أزرار السؤال على واتساب = تواصل فقط */
 document.addEventListener('click', function(e){
   var a = e.target.closest('[data-wa="float"]'); if(!a) return;
