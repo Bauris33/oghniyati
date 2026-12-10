@@ -89,6 +89,13 @@ summary::-webkit-details-marker{display:none}
 details p{margin:12px 0 0;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:32px 24px 100px;color:var(--muted);font-size:15px}
 .wa{position:fixed;left:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 20px 0 18px;border-radius:999px;background:#25D366;color:#06210F;font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.rv{display:flex;flex-direction:column;gap:16px}
+.rv .q{margin:0;font-size:18px;line-height:1.8;color:var(--text)}
+.rv .who{margin:0;color:var(--accent);font-weight:600;font-size:15px}
+.stars{display:flex;align-items:center;gap:8px;direction:ltr;justify-content:flex-end}
+.stars .s{font-size:18px;letter-spacing:2px;background:linear-gradient(90deg,var(--accent) calc(var(--r)/5*100%),var(--line2) 0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stars b{color:var(--muted);font-weight:600;font-size:15px}
+.stars{color:var(--accent);letter-spacing:2px;font-size:16px}
 [hidden]{display:none!important}
 @media (max-width:600px){.sec{padding:64px 0}.sec h2{font-size:30px}.navlinks a.l{display:none}.hero{padding-top:48px}.wa span{display:none}.wa{padding:0 16px}}
 </style>
@@ -232,6 +239,17 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <div class="grid" id="priceGrid"></div>
 </div></section>
 
+<section id="reviews" class="wrap sec">
+<h2>قالوا عن أغنيتي</h2>
+<p class="lead">آراء من أهديناهم أغانيهم.</p>
+<div class="grid">
+<div class="card rv"><p class="q">"أغنية بنتي في عيد ميلادها فرحت مرررره والكل غارو منها هههه"</p><p class="who">المحاسبة</p><div class="stars" style="--r:5" aria-label="5 من 5"><b>5</b><span class="s" aria-hidden="true">★★★★★</span></div></div>
+<div class="card rv"><p class="q">"أنا وخطيبي قررنا نشغل أغنيتنا يوم الملكه"</p><p class="who">Y-10</p><div class="stars" style="--r:4.8" aria-label="4.8 من 5"><b>4.8</b><span class="s" aria-hidden="true">★★★★★</span></div></div>
+<div class="card rv"><p class="q">"ما قصرتو الصراحة خليتو القصيدة حقي ترند من قوة اللحن"</p><p class="who">بن عليان، الشاعر</p><div class="stars" style="--r:5" aria-label="5 من 5"><b>5</b><span class="s" aria-hidden="true">★★★★★</span></div></div>
+<div class="card rv"><p class="q">"صرت ما أسمع إلا أغاني خاصة فيني … شكرا لكم"</p><p class="who">مهى</p><div class="stars" style="--r:5" aria-label="5 من 5"><b>5</b><span class="s" aria-hidden="true">★★★★★</span></div></div>
+</div>
+</section>
+
 <section id="order" class="sec" style="max-width:760px;margin:0 auto;padding-left:24px;padding-right:24px">
 <h2>اطلب أغنيتك الآن</h2>
 <p class="lead">اكتب الاسم واختر، ثم ادفع بضغطة. بعد الدفع تنتقل لواتساب لنكمل التفاصيل.</p>
@@ -254,7 +272,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <h2 style="margin-bottom:40px">أسئلة شائعة</h2>
 <div style="display:flex;flex-direction:column;gap:12px">
 <details><summary>كيف تُصنع الأغنية؟</summary><p>نكتب الكلمات من الأسماء والتفاصيل التي ترسلها، ونؤلف لها لحناً أصيلاً بأيدٍ بشرية، ثم ننتجها بتقنيات الذكاء الاصطناعي ونراجعها قبل التسليم.</p></details>
-<details><summary>متى أستلم أغنيتي؟</summary><p>الأساسية خلال 24 ساعة، والكاملة خلال 48 ساعة من إتمام الدفع، وتصلك مباشرة على واتساب.</p></details>
+<details><summary>متى أستلم أغنيتي؟</summary><p>الأساسية في اليوم التالي، والكاملة خلال 48 ساعة من إتمام الدفع، وتصلك مباشرة على واتساب.</p></details>
 <details><summary>هل يمكنني طلب تعديل؟</summary><p>نعم، الباقة الكاملة تشمل تعديلاً واحداً على الكلمات والموسيقى حسب حاجتك.</p></details>
 <details><summary>كيف أدفع؟</summary><p>من صفحة دفع آمنة بـ Apple Pay أو بالبطاقة، وبعد الدفع تنتقل لواتساب مباشرة لنأخذ التفاصيل ونبدأ العمل.</p></details>
 </div>
@@ -289,7 +307,7 @@ var CONFIG = {
 /* ========================================= */
 
 var PACKAGES = [
-  {name:'الأساسية', price:'85 ر.س', value:85, featured:true, tagText:'الأسرع', eta:'24 ساعة', features:['شيلة باسم من تحب ومناسبتكم','إنتاج سريع بالذكاء الاصطناعي بلمسة بشرية','تصلك على واتساب خلال 24 ساعة']},
+  {name:'الأساسية', price:'85 ر.س', value:85, featured:true, tagText:'الأسرع', eta:'24 ساعة', features:['أغنية باسم من تحب ومناسبتكم','إنتاج بجودة استوديو','مراجعة من شاعر وملحن','تصلك على واتساب في اليوم التالي']},
   {name:'الكاملة', price:'450 ر.س', value:450, eta:'48 ساعة', features:['أغنية كاملة مدتها دقيقتان ونصف','لحن أصيل مؤلف بأيدٍ بشرية','نسختان بنمطين موسيقيين','فيديو للأغنية','تعديل واحد على الكلمات والموسيقى عند الحاجة','تصلك على واتساب خلال 48 ساعة']}
 ];
 var OCCASIONS = ['بدون مناسبة','عيد ميلاد','زفاف','تخرج','مولود جديد','ذكرى زواج','خطوبة','مناسبة أخرى'];
