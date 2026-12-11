@@ -164,7 +164,15 @@ aud.addEventListener('loadedmetadata', function(){ document.getElementById('dur'
 aud.addEventListener('play', function(){ btn.innerHTML = PAUSE; btn.setAttribute('aria-label','إيقاف'); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
 aud.addEventListener('pause', function(){ btn.innerHTML = PLAY; btn.setAttribute('aria-label','تشغيل الأغنية'); tick(0); });
 aud.addEventListener('ended', function(){ if(window.gtag) gtag('event','card_song_complete'); });
-aud.addEventListener('error', function(){ document.getElementById('err').style.display = 'block'; });
+aud.addEventListener('error', function(){
+  // إن لم يجد الأغنية في مجلد cards يجرّبها في المجلد الرئيسي مرة واحدة
+  if (file && aud.src.indexOf('/cards/') !== -1) {
+    aud.src = file + '.mp3';
+    if (opened) playSong();
+    return;
+  }
+  document.getElementById('err').style.display = 'block';
+});
 
 function playSong(){
   var p = aud.play();
