@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>صانع روابط الهدايا — أغنيتي</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#111;color:#fff;display:flex;justify-content:center;padding:24px}
+  .box{width:100%;max-width:420px}
+  h1{font-size:20px;color:#FFD400;margin:0 0 20px}
+  label{display:block;font-size:14px;margin:14px 0 6px;color:#ccc}
+  input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #333;background:#1c1c1c;color:#fff;font-size:16px}
+  button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:10px;background:#FFD400;color:#111;font-size:16px;font-weight:700}
+  #out{margin-top:20px;padding:12px;border-radius:10px;background:#1c1c1c;word-break:break-all;direction:ltr;text-align:left;font-size:14px;display:none}
+  #msg{margin-top:10px;color:#FFD400;font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>🎁 صانع رابط البطاقة</h1>
+  <label>اسم المُهدى إليه</label>
+  <input id="n" placeholder="نورة">
+  <label>المناسبة</label>
+  <input id="o" placeholder="عيد ميلاد سعيد">
+  <label>اسم المُهدي (اختياري)</label>
+  <input id="f" placeholder="زوجك أحمد">
+  <label>اسم ملف الأغنية بدون .mp3</label>
+  <input id="a" placeholder="noura123" dir="ltr">
+  <button onclick="make()">أنشئ الرابط وانسخه</button>
+  <div id="out"></div>
+  <div id="msg"></div>
+</div>
+<script>
+  // غيّر هذا إذا تغيّر عنوان صفحة البطاقة
+  const CARD_URL = 'https://oghniyati.com/card.html';
+
+  function encodeGift(obj){
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let bin = '';
+    bytes.forEach(b => bin += String.fromCharCode(b));
+    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+
+  function make(){
+    const n = document.getElementById('n').value.trim();
+    const o = document.getElementById('o').value.trim();
+    const f = document.getElementById('f').value.trim();
+    const a = document.getElementById('a').value.trim().replace(/\.mp3$/i,'');
+    if(!n){ document.getElementById('msg').textContent = 'اكتب الاسم أولًا'; return; }
+    const link = CARD_URL + '?g=' + encodeGift(Object.assign({n, o}, f ? {f} : {}, a ? {a} : {}));
+    const out = document.getElementById('out');
+    out.textContent = link;
+    out.style.display = 'block';
+    navigator.clipboard.writeText(link)
+      .then(() => document.getElementById('msg').textContent = 'تم النسخ ✅')
+      .catch(() => document.getElementById('msg').textContent = 'انسخ الرابط يدويًا');
+  }
+</script>
+</body>
+</html>

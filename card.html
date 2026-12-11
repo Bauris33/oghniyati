@@ -111,13 +111,27 @@ body{background:radial-gradient(ellipse at 50% 30%,#241f45 0%,var(--bg) 65%);col
      n = اسم المُهدى إليه · o = المناسبة · a = اسم ملف الأغنية بدون .mp3
      f = (اختياري) اسم المُهدي، مثلاً: &f=زوجك أحمد
   بدون أي بيانات تعرض الصفحة نموذجاً تجريبياً باسم نورة.
+
+  الطريقة الجديدة (موصى بها): رابط مشفّر لا يكشف المفاجأة
+     https://oghniyati.com/card.html?g=...
+  أنشئه من صفحة make-link.html. الروابط القديمة بصيغة n و o ما زالت تعمل.
 */
 var q = new URLSearchParams(location.search);
+function decodeGift(s){
+  s = s.replace(/-/g,'+').replace(/_/g,'/');
+  while (s.length % 4) s += '=';
+  var bin = atob(s), bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+var g = {};
+if (q.get('g')) { try { g = decodeGift(q.get('g')) || {}; } catch(e) { g = {}; } }
+var pick = function(k){ return (g[k] != null ? String(g[k]) : q.get(k)); };
 var clean = function(s, max){ return (s||'').replace(/[<>]/g,'').trim().slice(0, max); };
-var name = clean(q.get('n'), 30) || 'نورة';
-var occ  = clean(q.get('o'), 30) || 'عيد ميلاد سعيد';
-var from = clean(q.get('f'), 40);
-var file = (q.get('a')||'').replace(/[^A-Za-z0-9_-]/g,'');
+var name = clean(pick('n'), 30) || 'نورة';
+var occ  = clean(pick('o'), 30) || 'عيد ميلاد سعيد';
+var from = clean(pick('f'), 40);
+var file = (pick('a')||'').replace(/[^A-Za-z0-9_-]/g,'');
 var src  = file ? 'cards/' + file + '.mp3' : 'birthday.mp3';
 
 document.getElementById('toName').textContent = name;
