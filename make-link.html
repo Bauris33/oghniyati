@@ -6,34 +6,69 @@
 <meta name="robots" content="noindex">
 <title>صانع روابط الهدايا — أغنيتي</title>
 <style>
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#111;color:#fff;display:flex;justify-content:center;padding:24px}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#12101F;color:#F4F1EA;display:flex;justify-content:center;padding:24px}
   .box{width:100%;max-width:420px}
-  h1{font-size:20px;color:#FFD400;margin:0 0 20px}
-  label{display:block;font-size:14px;margin:14px 0 6px;color:#ccc}
-  input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #333;background:#1c1c1c;color:#fff;font-size:16px}
-  button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:10px;background:#FFD400;color:#111;font-size:16px;font-weight:700}
-  #out{margin-top:20px;padding:12px;border-radius:10px;background:#1c1c1c;word-break:break-all;direction:ltr;text-align:left;font-size:14px;display:none}
-  #msg{margin-top:10px;color:#FFD400;font-size:14px;text-align:center}
+  h1{font-size:20px;color:#FFB547;margin:0 0 6px}
+  .tabs{display:flex;gap:8px;margin:16px 0 4px}
+  .tabs button{flex:1;margin:0;padding:10px;background:#1C1930;color:#B9B3CC;border:1px solid #3A3560;font-weight:600}
+  .tabs button.on{background:#FFB547;color:#1A1300;border-color:#FFB547}
+  label{display:block;font-size:14px;margin:14px 0 6px;color:#B9B3CC}
+  input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #3A3560;background:#1C1930;color:#F4F1EA;font-size:16px}
+  button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:10px;background:#FFB547;color:#1A1300;font-size:16px;font-weight:700;cursor:pointer}
+  #out{margin-top:20px;padding:12px;border-radius:10px;background:#1C1930;word-break:break-all;direction:ltr;text-align:left;font-size:13px;display:none}
+  #msg{margin-top:10px;color:#FFB547;font-size:14px;text-align:center}
+  .row{display:flex;gap:8px}.row button{margin-top:10px;background:#1C1930;color:#FFB547;border:1px solid #FFB547}
+  .grp[hidden]{display:none}
+  small{color:#8a84a3}
 </style>
 </head>
 <body>
 <div class="box">
   <h1>🎁 صانع رابط البطاقة</h1>
-  <label>اسم المُهدى إليه</label>
+  <small>ارفع الأغنية أولاً إلى مجلد cards في الموقع، ثم اكتب اسم ملفها هنا.</small>
+  <div class="tabs">
+    <button type="button" id="tGift" class="on" onclick="mode('gift')">هدية لشخص</button>
+    <button type="button" id="tEvent" onclick="mode('event')">دعوة مناسبة</button>
+  </div>
+
+  <label>اسم المُهدى إليه / أصحاب المناسبة</label>
   <input id="n" placeholder="نورة">
   <label>المناسبة</label>
   <input id="o" placeholder="عيد ميلاد سعيد">
   <label>اسم المُهدي (اختياري)</label>
   <input id="f" placeholder="زوجك أحمد">
+
+  <div class="grp" id="evFields" hidden>
+    <label>العبارة تحت الاسم (اختياري)</label>
+    <input id="s" placeholder="يسعدنا حضوركم">
+    <label>رابط موقع المناسبة من خرائط جوجل (اختياري)</label>
+    <input id="m" placeholder="https://maps.app.goo.gl/..." dir="ltr">
+  </div>
+
   <label>اسم ملف الأغنية بدون .mp3</label>
   <input id="a" placeholder="noura123" dir="ltr">
+
   <button onclick="make()">أنشئ الرابط وانسخه</button>
   <div id="out"></div>
+  <div class="row" id="acts" hidden>
+    <button type="button" onclick="openIt()">جرّب الرابط</button>
+    <button type="button" onclick="waIt()">أرسله على واتساب</button>
+  </div>
   <div id="msg"></div>
 </div>
 <script>
   // غيّر هذا إذا تغيّر عنوان صفحة البطاقة
   const CARD_URL = 'https://oghniyati.com/card.html';
+  let last = '';
+
+  function mode(m){
+    document.getElementById('evFields').hidden = (m !== 'event');
+    document.getElementById('tGift').classList.toggle('on', m === 'gift');
+    document.getElementById('tEvent').classList.toggle('on', m === 'event');
+    document.getElementById('n').placeholder = m === 'event' ? 'سارة وأحمد' : 'نورة';
+    document.getElementById('o').placeholder = m === 'event' ? 'حفل زواج' : 'عيد ميلاد سعيد';
+    document.getElementById('f').placeholder = m === 'event' ? 'عائلة الشمري' : 'زوجك أحمد';
+  }
 
   function encodeGift(obj){
     const bytes = new TextEncoder().encode(JSON.stringify(obj));
@@ -42,19 +77,35 @@
     return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   }
 
+  function v(id){ return document.getElementById(id).value.trim(); }
+
   function make(){
-    const n = document.getElementById('n').value.trim();
-    const o = document.getElementById('o').value.trim();
-    const f = document.getElementById('f').value.trim();
-    const a = document.getElementById('a').value.trim().replace(/\.mp3$/i,'');
-    if(!n){ document.getElementById('msg').textContent = 'اكتب الاسم أولًا'; return; }
-    const link = CARD_URL + '?g=' + encodeGift(Object.assign({n, o}, f ? {f} : {}, a ? {a} : {}));
+    const msg = document.getElementById('msg');
+    const n = v('n'), o = v('o'), f = v('f'), s = v('s'), m = v('m');
+    const a = v('a').replace(/\.mp3$/i,'');
+    if(!n){ msg.textContent = 'اكتب الاسم أولًا'; return; }
+    if(!a){ msg.textContent = 'اكتب اسم ملف الأغنية'; return; }
+    if(!/^[A-Za-z0-9_-]+$/.test(a)){ msg.textContent = 'اسم الملف: حروف إنجليزية وأرقام فقط'; return; }
+    const evOn = !document.getElementById('evFields').hidden;
+    const data = {n};
+    if(o) data.o = o;
+    if(f) data.f = f;
+    if(evOn && s) data.s = s;
+    if(evOn && m) data.m = m;
+    data.a = a;
+    last = CARD_URL + '?g=' + encodeGift(data);
     const out = document.getElementById('out');
-    out.textContent = link;
-    out.style.display = 'block';
-    navigator.clipboard.writeText(link)
-      .then(() => document.getElementById('msg').textContent = 'تم النسخ ✅')
-      .catch(() => document.getElementById('msg').textContent = 'انسخ الرابط يدويًا');
+    out.textContent = last; out.style.display = 'block';
+    document.getElementById('acts').hidden = false;
+    navigator.clipboard.writeText(last)
+      .then(() => msg.textContent = 'تم النسخ ✅')
+      .catch(() => msg.textContent = 'انسخ الرابط يدويًا');
+  }
+  function openIt(){ if(last) window.open(last, '_blank'); }
+  function waIt(){
+    if(!last) return;
+    const text = '💌 في أحد يحبك جهّز لك مفاجأة… افتحها لما تكون لحالك 🎁\n' + last;
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
   }
 </script>
 </body>

@@ -138,7 +138,19 @@ body{background:radial-gradient(ellipse at 50% 30%,#241f45 0%,var(--bg) 65%);col
 var q = new URLSearchParams(location.search);
 var clean = function(s, max){ return (s||'').replace(/[<>]/g,'').trim().slice(0, max); };
 var name = 'نورة', occ = 'عيد ميلاد سعيد', from = '', src = 'birthday.mp3';
-var code = (q.get('g')||'').replace(/[^A-Za-z0-9_-]/g,'');
+var rawG = q.get('g')||'';
+var code = rawG.replace(/[^A-Za-z0-9_-]/g,'');
+/* روابط صانع الروابط (make-link.html): البيانات مشفّرة داخل g نفسها */
+function decodeGift(g){
+  try{
+    var b = g.replace(/-/g,'+').replace(/_/g,'/'); while(b.length % 4) b += '=';
+    var bin = atob(b), bytes = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    var o = JSON.parse(new TextDecoder().decode(bytes));
+    return (o && typeof o === 'object' && o.n) ? o : null;
+  }catch(e){ return null; }
+}
+var gift = rawG ? decodeGift(rawG) : null;
 
 function applyData(d){
   name = clean(d.n, 30) || name;
@@ -160,7 +172,11 @@ var PAUSE = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"
 var aud = document.getElementById('aud'), btn = document.getElementById('play');
 btn.innerHTML = PLAY;
 var env0 = document.getElementById('env');
-if(code){
+if(gift){
+  applyData(gift);
+  var gf = String(gift.a||'').replace(/[^A-Za-z0-9_-]/g,'');
+  aud.src = gf ? 'cards/' + gf + '.mp3' : src;
+} else if(code){
   /* الرابط المخفي: card.html?g=CODE يقرأ cards/CODE.json ويشغّل cards/CODE.mp3 */
   env0.style.visibility = 'hidden';
   fetch('cards/' + code + '.json', {cache:'no-store'})
