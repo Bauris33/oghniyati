@@ -118,7 +118,7 @@ body{background:radial-gradient(ellipse at 50% 30%,#241f45 0%,var(--bg) 65%);col
   </div>
 </div>
 
-<p class="foot">صُنعت هذه الأغنية في <a href="https://oghniyati.com/?utm_source=card&utm_medium=gift" id="brand">أغنيتي</a> · <a href="https://oghniyati.com/?utm_source=card&utm_medium=gift#pricing" id="cta">اطلب أغنيتك</a></p>
+<p class="foot">صُنعت هذه الأغنية في <a href="https://oghniyati.com/?utm_source=card&utm_medium=gift" id="brand">أغنيتي</a></p>
 
 <audio id="aud" preload="auto"></audio>
 
@@ -235,7 +235,7 @@ function openGift(){
 var env = document.getElementById('env');
 env.addEventListener('click', openGift);
 env.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openGift(); } });
-['brand','cta'].forEach(function(id){
+['brand'].forEach(function(id){
   document.getElementById(id).addEventListener('click', function(){ if(window.gtag) gtag('event','card_cta_click'); });
 });
 </script>
