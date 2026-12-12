@@ -171,18 +171,24 @@ var PLAY = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" 
 var PAUSE = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
 var aud = document.getElementById('aud'), btn = document.getElementById('play');
 btn.innerHTML = PLAY;
+/* مكان الأغنية: المجلد العام أولاً (name.mp3)، ثم مجلد cards */
+var songTries = [];
+function setSong(name){
+  songTries = ['cards/' + name + '.mp3'];
+  aud.src = name + '.mp3';
+}
 var env0 = document.getElementById('env');
 if(gift){
   applyData(gift);
   var gf = String(gift.a||'').replace(/[^A-Za-z0-9_-]/g,'');
-  aud.src = gf ? 'cards/' + gf + '.mp3' : src;
+  if(gf) setSong(gf); else aud.src = src;
 } else if(code){
   /* الرابط المخفي: card.html?g=CODE يقرأ cards/CODE.json ويشغّل cards/CODE.mp3 */
   env0.style.visibility = 'hidden';
   fetch('cards/' + code + '.json', {cache:'no-store'})
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(d){ applyData(d); aud.src = 'cards/' + code + '.mp3'; })
-    .catch(function(){ applyData({}); aud.src = 'cards/' + code + '.mp3'; })
+    .then(function(d){ applyData(d); setSong(code); })
+    .catch(function(){ applyData({}); setSong(code); })
     .then(function(){ env0.style.visibility = ''; });
 } else if(q.get('demo') !== null){
   /* بطاقة التجربة من الموقع: card.html?demo — تشغّل demo.mp3 (تعليق صوتي يشرح الخدمة) */
@@ -198,7 +204,7 @@ if(gift){
   /* الطريقة القديمة (للتجربة): card.html?n=الاسم&o=المناسبة&a=الملف */
   applyData({n:q.get('n'), o:q.get('o'), f:q.get('f')});
   var file = (q.get('a')||'').replace(/[^A-Za-z0-9_-]/g,'');
-  aud.src = file ? 'cards/' + file + '.mp3' : src;
+  if(file) setSong(file); else aud.src = src;
 }
 
 var H = [30,52,40,68,84,60,46,72,90,64,38,56,78,95,70,48,34,58,82,66,44,62,88,74,50,36,54,80];
@@ -220,7 +226,11 @@ aud.addEventListener('loadedmetadata', function(){ document.getElementById('dur'
 aud.addEventListener('play', function(){ btn.innerHTML = PAUSE; btn.setAttribute('aria-label','إيقاف'); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); });
 aud.addEventListener('pause', function(){ btn.innerHTML = PLAY; btn.setAttribute('aria-label','تشغيل الأغنية'); tick(0); });
 aud.addEventListener('ended', function(){ if(window.gtag) gtag('event','card_song_complete'); });
-aud.addEventListener('error', function(){ document.getElementById('err').style.display = 'block'; });
+aud.addEventListener('error', function(){
+  /* إن لم توجد الأغنية في المكان الأول، جرّب المكان التالي قبل إظهار الخطأ */
+  if(songTries.length){ aud.src = songTries.shift(); if(opened) playSong(); return; }
+  document.getElementById('err').style.display = 'block';
+});
 
 function playSong(){
   var p = aud.play();
