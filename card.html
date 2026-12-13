@@ -81,6 +81,9 @@ body{background:radial-gradient(ellipse at 50% 30%,#241f45 0%,var(--bg) 65%);col
 .open .foot{opacity:1}
 .foot a{color:var(--accent);text-decoration:none;font-weight:600}
 [hidden]{display:none!important}
+.demoback{margin-top:16px;display:flex;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s .4s}
+.demoback a{display:inline-flex;align-items:center;text-decoration:none;font-weight:600;font-size:14px;border-radius:999px;padding:8px 16px;color:var(--muted);border:1px solid var(--line2);background:rgba(18,16,31,.6)}
+.reclosed .demoback{opacity:1;pointer-events:auto}
 .close{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(18,16,31,.6);color:var(--muted);font-family:inherit;font-size:13px;cursor:pointer;z-index:2;transition:color .2s,border-color .2s}
 .close:hover,.close:focus-visible{color:var(--accent);border-color:var(--accent)}
 .democta{margin-top:14px;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--accent);color:var(--onaccent);font-weight:700;font-size:17px;text-decoration:none}
@@ -125,6 +128,9 @@ body{background:radial-gradient(ellipse at 50% 30%,#241f45 0%,var(--bg) 65%);col
   </div>
 </div>
 
+<div class="demoback" id="demoBack" hidden>
+  <a href="index.html" class="db-sec" id="dbHome">رجوع للموقع ↪</a>
+</div>
 <p class="foot">صُنعت هذه الأغنية في <a href="https://oghniyati.com/?utm_source=card&utm_medium=gift" id="brand">أغنيتي</a></p>
 
 <audio id="aud" preload="auto"></audio>
@@ -205,6 +211,8 @@ if(gift){
   var dc = document.getElementById('demoCta'); dc.hidden = false;
   document.querySelector('.foot').hidden = true;
   dc.addEventListener('click', function(){ if(window.gtag) gtag('event','demo_cta_click'); });
+  document.getElementById('demoBack').hidden = false;
+  document.getElementById('dbHome').addEventListener('click', function(){ if(window.gtag) gtag('event','demo_back_home'); });
   if(window.gtag) gtag('event','demo_view');
 } else {
   /* الطريقة القديمة (للتجربة): card.html?n=الاسم&o=المناسبة&a=الملف */
@@ -250,6 +258,7 @@ function openGift(){
   if(opened) return; opened = true;
   document.getElementById('env').classList.remove('wiggle');
   document.body.classList.add('open');
+  document.body.classList.remove('reclosed');
   // نجوم احتفالية
   for(var i=0;i<22;i++){
     var s = document.createElement('span'); s.className = 'spark';
@@ -269,6 +278,7 @@ function closeGift(){
   if(!opened) return;
   aud.pause(); try{ aud.currentTime = 0; }catch(_){}
   document.body.classList.remove('open');
+  document.body.classList.add('reclosed');
   Array.prototype.forEach.call(document.querySelectorAll('.spark'), function(el){ el.remove(); });
   document.getElementById('err').style.display = 'none';
   setTimeout(function(){ document.getElementById('env').classList.add('wiggle'); opened = false; }, 900);
