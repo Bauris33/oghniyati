@@ -11,9 +11,14 @@
 <meta property="og:locale" content="ar_SA">
 <meta property="og:site_name" content="أغنيتي">
 <meta property="og:url" content="https://oghniyati.com/">
-<meta property="og:title" content="أغنية باسم من تحب — أغنيتي">
-<meta property="og:description" content="أغنية تُكتب باسمه وقصتكم، بلحن أصيل وإنتاج بجودة استوديو. من 85 ريال.">
+<meta property="og:title" content="أغنيتي — إهداء يليق بمن تحب 🎁">
+<meta property="og:description" content="أغنية باسمه بلحن أصيل، تصله في ظرف رقمي مختوم. من 85 ريال.">
 <meta property="og:image" content="https://oghniyati.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="أغنيتي — إهداء يليق بمن تحب">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#12101F">
 <script type="application/ld+json">
@@ -104,6 +109,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .pkb{min-height:64px;padding:8px;border-radius:16px;border:2px solid var(--line2);background:var(--bg);color:var(--text);font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3}
 .pkb[aria-pressed="true"]{border-color:var(--accent);background:#2A2440}
 .pkb b{font-family:'Readex Pro',sans-serif;font-size:20px}
+.occbtn{width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-family:inherit;font-size:17px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.occbtn svg{transition:transform .2s;color:var(--accent)}
+.occbtn.open{border-color:var(--accent)}.occbtn.open svg{transform:rotate(180deg)}
+.occlist{margin-top:8px;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--bg)}
+.occitem{display:block;width:100%;text-align:right;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font-family:inherit;font-size:16px;cursor:pointer}
+.occitem:last-child{border-bottom:0}
+.occitem[aria-pressed="true"]{color:var(--accent);background:rgba(255,181,71,.08);font-weight:600}
 .err{color:#FF9B9B;font-size:14px;display:none}
 .row{display:flex;justify-content:space-between;gap:12px}
 .sum{padding:20px;border-radius:18px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
@@ -203,7 +215,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <a class="btn" href="card.html?demo" id="demoBtn" style="background:rgba(255,181,71,.12);border:1px solid var(--accent);color:var(--accent)">🎁 جرّب الهدية بنفسك</a>
 <a class="btn ghost" href="#samples"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>اسمع نماذج</a>
 </div>
-<p style="margin:24px 0 0;color:var(--muted);font-size:15px">سعر الإطلاق: الأساسية 85 ريال بدل 150 · المناسبة 230 ريال بدل 400</p>
+<p style="margin:24px 0 0;color:var(--muted);font-size:15px">عرض نهاية السنة حتى 31 ديسمبر: الأساسية 85 ريال · المناسبة 230 ريال</p>
 </div>
 <div>
 <div class="player">
@@ -286,7 +298,9 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <div style="display:flex;flex-direction:column;gap:22px;text-align:right">
 <div class="field"><label for="toName">اسم المُهدى إليه</label><input id="toName" type="text" placeholder="مثلاً: سارة"><span class="err" id="nameErr">اكتب الاسم أولاً</span></div>
 <div class="field"><label for="waNum">رقم واتسابك</label><input id="waNum" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" placeholder="05xxxxxxxx"><span class="hint">نرسل لك أغنيتك على هذا الرقم</span><span class="err" id="waErr">اكتب رقم واتساب صحيح</span></div>
-<fieldset><legend>المناسبة</legend><div class="opts" id="occ"></div></fieldset>
+<fieldset><legend>المناسبة</legend>
+<button type="button" class="occbtn" id="occBtn" aria-expanded="false" aria-controls="occ"><span id="occLabel"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+<div class="occlist" id="occ" hidden></div></fieldset>
 <fieldset><legend>اختيارك</legend><div class="pk" id="pk"></div></fieldset>
 </div>
 <button class="btn" type="button" id="payBtn" style="min-height:60px;font-size:19px">
@@ -363,14 +377,18 @@ $('#priceGrid').style.maxWidth = '820px';
 $('#priceGrid').style.margin = '0 auto';
 $('#priceGrid').innerHTML = PACKAGES.map(function(p,i){
   return '<div class="card price'+(p.featured?' feat':'')+'"><div class="top"><h3 style="margin:0">'+p.name+'</h3>'+(p.tagText?'<span class="tag">'+p.tagText+'</span>':'')+'</div>'+
-  '<div><p class="amount">'+p.price+(p.old?' <s style="font-size:22px;color:var(--muted);font-weight:500">'+p.old+'</s>':'')+'</p>'+(p.old?'<p style="margin:8px 0 0;color:#FFD08A;font-size:14px">سعر الإطلاق لأول 50 طلباً</p>':'')+'</div><ul>'+p.features.map(function(f){return '<li>'+CHECK+'<span>'+f+'</span></li>'}).join('')+'</ul>'+
+  '<div><p class="amount">'+p.price+(p.old?' <s style="font-size:32px;color:var(--muted);font-weight:600;text-decoration-color:var(--accent);text-decoration-thickness:3px">'+p.old+'</s>':'')+'</p>'+(p.old?'<p style="margin:8px 0 0;color:#FFD08A;font-size:14px">عرض نهاية السنة · حتى 31 ديسمبر، ثم '+p.old+' ريال</p>':'')+'</div><ul>'+p.features.map(function(f){return '<li>'+CHECK+'<span>'+f+'</span></li>'}).join('')+'</ul>'+
   '<a class="btn" href="#order" data-pick="'+i+'">اطلب '+p.name+'</a></div>';
 }).join('');
-$('#occ').innerHTML = OCCASIONS.map(function(o){return '<button type="button" class="opt" data-occ="'+o+'">'+o+'</button>'}).join('');
+$('#occ').innerHTML = OCCASIONS.map(function(o){return '<button type="button" class="occitem" data-occ="'+o+'">'+o+'</button>'}).join('');
+function occOpen(v){ $('#occ').hidden = !v; $('#occBtn').setAttribute('aria-expanded', v); $('#occBtn').classList.toggle('open', v); }
+$('#occBtn').addEventListener('click', function(){ occOpen($('#occ').hidden); });
+$('#occ').addEventListener('click', function(e){ if(e.target.closest('[data-occ]')) setTimeout(function(){ occOpen(false); }, 120); });
 $('#pk').innerHTML = PACKAGES.map(function(p,i){return '<button type="button" class="pkb" data-pk="'+i+'"><span>'+p.name+'</span><b>'+p.price+'</b></button>'}).join('');
 
 function render(){
   $$('[data-occ]').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.occ===state.occ)});
+  $('#occLabel').textContent = state.occ;
   $$('[data-pk]').forEach(function(b){b.setAttribute('aria-pressed', +b.dataset.pk===state.pkg)});
   $$('.selPrice').forEach(function(e){e.textContent = PACKAGES[state.pkg].price});
 }
