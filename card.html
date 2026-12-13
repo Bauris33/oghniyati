@@ -3,11 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>وصلتك مفاجأة 🎁</title>
-<meta name="description" content="وصلتك مفاجأة صُنعت لك وحدك. افتحها لما تكون لحالك.">
+<title>صُنعت لك وحدك… افتحها 🎁</title>
 <meta name="robots" content="noindex">
-<meta property="og:title" content="وصلتك مفاجأة 🎁">
-<meta property="og:description" content="شيء صُنع لك وحدك… افتحها لما تكون لحالك">
+<meta property="og:title" content="صُنعت لك وحدك… افتحها 🎁">
 <meta property="og:image" content="https://oghniyati.com/gift-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -175,7 +173,7 @@ function applyData(d){
   document.getElementById('occ').textContent = occ;
   var fe = document.getElementById('from');
   if(from){ fe.textContent = 'من ' + from; fe.hidden = false; } else { fe.hidden = true; }
-  document.title = 'وصلتك مفاجأة 🎁';
+  document.title = 'صُنعت لك وحدك… افتحها 🎁';
   if(d.s) document.getElementById('sub').textContent = clean(d.s, 60);
   var loc = document.getElementById('loc'), m = (d.m||'').trim();
   if(/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.apple\.com)\//.test(m)){ loc.href = m; loc.hidden = false; } else { loc.hidden = true; }
