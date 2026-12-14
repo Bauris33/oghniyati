@@ -455,11 +455,13 @@ $('#payBtn').addEventListener('click', function(){
     if(done || !es[0].isIntersecting) return;
     done = true; ob.disconnect();
     if(window.gtag){ gtag('event','view_order_form'); }
+    if(window.snaptr){ snaptr('track','VIEW_CONTENT',{item_category:'order_form'}); }
   }, {threshold:0.4}).observe(box);
 })();
 $('#toName').addEventListener('focus', function(){
   if(this._f) return; this._f = true;
   if(window.gtag){ gtag('event','start_order_form'); }
+  if(window.snaptr){ snaptr('track','ADD_CART',{item_category:'order_form'}); }
 });
 
 $('#demoBtn').addEventListener('click', function(){ if(window.gtag) gtag('event','demo_open'); });
